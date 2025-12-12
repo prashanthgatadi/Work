@@ -7,13 +7,15 @@
     <title>Web to Lead Form</title>
     <link rel="stylesheet" type="text/css" href="style.css">
     <script src="script.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js"></script>
 </head>
 
 <body>
     <h1>Create Lead</h1>
     <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00D5j00000B8uzM"
         method="POST" onsubmit="beforeSubmit()">
-
+        <input type=hidden name='captcha_settings'
+            value='{"keyname":"justice","fallback":"true","orgId":"00D5j00000B8uzM","ts":""}'>
         <input type=hidden name="oid" value="00D5j00000B8uzM">
         <input type=hidden name="retURL" value="https://prashanthgatadi.github.io/Work/thanks.html">
         <input type=hidden name="Lead_Date__c" class="outputdate">
@@ -31,6 +33,8 @@
                 type="text" /></span><br> -->
         <label>Lead Date</label>
         <input type="date" required="true" class="inputdate">
+        <div class="g-recaptcha" data-sitekey="6LdZcyksAAAAAFyeexIbhMCLCpZs7JRVmbLtDOUq"></div><br>
+
         <input type="submit" name="submit" class="submit">
 
     </form>
