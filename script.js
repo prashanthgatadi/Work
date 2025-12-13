@@ -1,12 +1,17 @@
-function beforeSubmit() {
-    debugger;
-    let outputdate = document.querySelector(".outputdate");
-    let inputdate = document.querySelector(".inputdate");
-    console.log('input date', inputdate.value);
-    console.log(typeof inputdate);
-    let formattedDate = new Date(inputdate.value).toLocaleDateString("en-US");
-    outputdate.value = formattedDate;
-    console.log('outputdate', outputdate.value);
+let captchChecked = false;
+function beforeSubmit(event) {
+    if (captchChecked) {
+        let outputdate = document.querySelector(".outputdate");
+        let inputdate = document.querySelector(".inputdate");
+        console.log('input date', inputdate.value);
+        console.log(typeof inputdate);
+        let formattedDate = new Date(inputdate.value).toLocaleDateString("en-US");
+        outputdate.value = formattedDate;
+        console.log('outputdate', outputdate.value);
+    } else {
+        alert('Please check the reCAPTCHA box to submit a lead');
+        event.preventDefault();
+    }
 }
 function timestamp() {
     var response = document.getElementById("g-recaptcha-response");
@@ -17,5 +22,7 @@ function timestamp() {
     }
 }
 setInterval(timestamp, 500);
-
+function captachSuccess() {
+    captchChecked = true;
+}
 
